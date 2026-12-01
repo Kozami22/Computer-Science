@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم علوم الحاسوب | كلية علوم الحاسوب والرياضيات — جامعة الموصل</title>
+  
+  <!-- SEO & Meta -->
+  <meta name="description" content="الموقع الرسمي لقسم علوم الحاسوب في كلية علوم الحاسوب والرياضيات - جامعة الموصل. تأسس عام 1983 ويمنح شهادات البكالوريوس والماجستير والدكتوراه.">
+  <meta name="keywords" content="قسم علوم الحاسوب, جامعة الموصل, كلية علوم الحاسوب والرياضيات, بكالوريوس, ماجستير, دكتوراه, العراق">
+  <meta name="theme-color" content="#14213D">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mapbox GL JS (CSS) -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
+
+  <!-- ملف التنسيقات الرئيسي الشامل (يتحكم بكافة أجزاء وتفاصيل الموقع) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ملف تنسيقات المساعد الذكي Taha & Abdulrahman AI -->
+  <link rel="stylesheet" href="ai-agent.css">
+
+  <!-- محرك الحركة الاحترافي (Lenis + GSAP Motion Layer) -->
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+
+  <!-- طبقة الحبيبات السينمائية -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- شريط القراءة التفاعلي العلوي -->
+  <div class="reading-progress-track">
+    <div id="progress-bar" class="reading-progress-bar"></div>
+  </div>
+
+  <!-- ====================================================================
+       1. شريط التنقل الرئيسي (Header & Navbar)
+       ==================================================================== -->
+  <header id="main-nav" class="site-header">
+    <div class="nav-container">
+      
+      <!-- شعار القسم -->
+      <a href="#" class="site-logo">
+        <div>
+         <img src="https://uomosul.edu.iq/computerscience/wp-content/uploads/sites/13/2026/02/cropped-%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA.png" width="55px" height="auto">
+        </div>
+        <div>
+          <span class="site-logo-title">علوم الحاسوب</span>
+          <span class="site-logo-sub">جامعة الموصل — كلية علوم الحاسوب والرياضيات</span>
+        </div>
+      </a>
+
+      <!-- القائمة لأجهزة الكمبيوتر -->
+      <nav class="nav-menu-desktop">
+        <a href="#about" class="nav-link">عن القسم</a>
+        <a href="#curriculum" class="nav-link">الخطة الدراسية</a>
+        <a href="#labs" class="nav-link">المختبرات</a>
+        <a href="#lab" class="nav-link nav-link-badge">
+          <span class="pulse-indicator">
+            <span class="pulse-ring"></span>
+            <span class="pulse-dot"></span>
+          </span>
+          المختبر التفاعلي
+        </a>
+        <a href="#college" class="nav-link">أقسام الكلية</a>
+        <a href="#location" class="nav-link">موقعنا</a>
+        <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
+      </nav>
+
+      <!-- زر الدعوة للإجراء + زر قائمة الجوال -->
+      <div class="nav-actions">
+        <a href="#curriculum" class="btn-primary btn-nav-cta">
+          <span>استكشف المنهج</span>
+          <i data-lucide="sparkles" class="icon-sm"></i>
+        </a>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="القائمة">
+          <i data-lucide="menu" class="icon-md"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- قائمة الجوال المنسدلة -->
+  <div id="mobile-menu-drawer" class="mobile-drawer">
+    <a href="#" id="mobile-nav-ai-cta" class="mobile-nav-link" style="color:var(--accent-violet-light); font-weight:700;">
+      <i data-lucide="sparkles" class="icon-sm" style="display:inline-block; vertical-align:middle; margin-left:6px;"></i>
+      اسأل المساعد الذكي (Taha & Abdulrahman AI)
+    </a>
+    <a href="#about" class="mobile-nav-link">عن القسم</a>
+    <a href="#curriculum" class="mobile-nav-link">الخطة الدراسية</a>
+    <a href="#labs" class="mobile-nav-link">المختبرات</a>
+    <a href="#lab" class="mobile-nav-link">المختبر التفاعلي</a>
+    <a href="#college" class="mobile-nav-link">أقسام الكلية</a>
+    <a href="#location" class="mobile-nav-link">موقعنا</a>
+    <a href="#faq" class="mobile-nav-link">الأسئلة الشائعة</a>
+    <a href="#curriculum" class="btn-primary mobile-drawer-btn">ابدأ رحلتك الأكاديمية</a>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         2. القسم الترحيبي (Hero Section)
+         ==================================================================== -->
+    <section class="hero-section">
+      <!-- كانفاس الشبكة التفاعلية -->
+      <canvas id="hero-canvas"></canvas>
+
+      <div class="site-container hero-content">
+        
+        <!-- شارة التأسيس -->
+        <div class="hero-badge-wrapper">
+          <div class="badge-violet animate-float-slow">
+            <span class="status-dot-violet"></span>
+            <span style="color: rgba(244, 237, 224, 0.75);">🏛️ كلية علوم الحاسوب والرياضيات — جامعة الموصل</span>
+          </div>
+        </div>
+
+        <!-- العنوان الرئيسي -->
+        <h1 class="hero-title">
+          قسم علوم الحاسوب <br>
+          <span class="text-glow-violet">
+            منذ 1983 نصنع المستقبل
+          </span>
+        </h1>
+
+        <!-- الوصف التمهيدي -->
+        <p class="hero-subtitle">
+          من أعرق أقسام علوم الحاسوب في العراق؛ أكثر من أربعة عقود في إعداد الكوادر البرمجية والأكاديمية المتخصصة. نمنح شهادات البكالوريوس والماجستير والدكتوراه في مختلف فروع علوم الحاسوب وتكنولوجيا المعلومات.
+        </p>
+
+        <!-- شريط العناوين الإخباري للقسم -->
+        <div class="hero-ticker-wrap" aria-label="أبرز مسارات ومعلومات القسم">
+          <div class="hero-ticker-label">
+            <span class="hero-ticker-dot"></span>
+            <span>نبض القسم</span>
+          </div>
+          <div class="hero-ticker-viewport">
+            <div class="hero-ticker-track">
+              <div class="hero-ticker-group">
+                <span class="hero-ticker-item">تأسس عام 1983 — أكثر من 40 عاماً من التميز الأكاديمي</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+                <span class="hero-ticker-item">شهادات البكالوريوس والماجستير والدكتوراه</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+                <span class="hero-ticker-item">الذكاء الاصطناعي وتعلم الآلة وعلم البيانات</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+                <span class="hero-ticker-item">هندسة البرمجيات وهياكل البيانات والخوارزميات</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+                <span class="hero-ticker-item">أمن المعلومات والشبكات والحوسبة السحابية</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+                <span class="hero-ticker-item">مختبرات علمية متخصصة وبحث علمي رصين</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+                <span class="hero-ticker-item">كلية علوم الحاسوب والرياضيات — جامعة الموصل</span>
+                <span class="hero-ticker-sep" aria-hidden="true">◆</span>
+              </div>
+              <div class="hero-ticker-group" aria-hidden="true">
+                <span class="hero-ticker-item">تأسس عام 1983 — أكثر من 40 عاماً من التميز الأكاديمي</span>
+                <span class="hero-ticker-sep">◆</span>
+                <span class="hero-ticker-item">شهادات البكالوريوس والماجستير والدكتوراه</span>
+                <span class="hero-ticker-sep">◆</span>
+                <span class="hero-ticker-item">الذكاء الاصطناعي وتعلم الآلة وعلم البيانات</span>
+                <span class="hero-ticker-sep">◆</span>
+                <span class="hero-ticker-item">هندسة البرمجيات وهياكل البيانات والخوارزميات</span>
+                <span class="hero-ticker-sep">◆</span>
+                <span class="hero-ticker-item">أمن المعلومات والشبكات والحوسبة السحابية</span>
+                <span class="hero-ticker-sep">◆</span>
+                <span class="hero-ticker-item">مختبرات علمية متخصصة وبحث علمي رصين</span>
+                <span class="hero-ticker-sep">◆</span>
+                <span class="hero-ticker-item">كلية علوم الحاسوب والرياضيات — جامعة الموصل</span>
+                <span class="hero-ticker-sep">◆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار الإجراء السريع -->
+        <div class="hero-buttons">
+          <a href="#curriculum" class="btn-primary">
+            <span>الخطة الدراسية الكاملة</span>
+            <i data-lucide="arrow-left" class="icon-sm"></i>
+          </a>
+      
+          <a href="#lab" class="btn-glass">
+            <i data-lucide="play" class="icon-sm icon-accent"></i>
+            <span>جرّب المختبر التفاعلي</span>
+          </a>
+
+          <a href="#about" class="btn-glass">
+            <i data-lucide="info" class="icon-sm icon-accent"></i>
+            <span>تعرّف على القسم</span>
+          </a>
+        </div>
+
+        <!-- شريط الإحصائيات -->
+        <div class="glass-panel stats-card">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number stat-number-accent">1983</span>
+              <p class="stat-label">سنة التأسيس</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number stat-number-sand">+40</span>
+              <p class="stat-label">عاماً من التميز الأكاديمي</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number stat-number-accent">3</span>
+              <p class="stat-label">شهادات (بكالوريوس، ماجستير، دكتوراه)</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number stat-number-sand">4</span>
+              <p class="stat-label">سنوات دراسية للبكالوريوس</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. عن القسم (About Section)
+         ==================================================================== -->
+    <section id="about" class="section-wrapper section-bordered">
+      <div class="site-container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">التعريف والهوية الأكاديمية</span>
+          <h2 class="section-title">
+            قسم علوم الحاسوب <br>
+            <span class="text-accent">تاريخ عريق ورؤية مستقبلية</span>
+          </h2>
+          <p class="section-subtitle">
+            تأسس القسم عام <strong class="text-sand">1983</strong> ضمن كلية العلوم، ثم انتقل رسمياً في <strong class="text-sand">28 تموز 1999</strong> ليكون أحد الأقسام المؤسسة لكلية علوم الحاسوب والرياضيات بجامعة الموصل.
+          </p>
+        </div>
+
+        <div class="card-grid-2">
+          
+          <!-- بطاقة الرؤية والأهداف -->
+          <div class="glass-panel about-vision-card reveal-on-scroll">
+            <div>
+              <div class="about-card-header">
+                <div class="icon-box icon-box-md icon-box-violet">
+                  <i data-lucide="eye" class="icon-md"></i>
+                </div>
+                <h3 class="about-card-title">الرؤية والرسالة والأهداف</h3>
+              </div>
+
+              <!-- الرؤية -->
+              <div class="vision-box">
+                <div class="vision-box-header">
+                  <i data-lucide="telescope" class="icon-sm"></i>
+                  <span>الرؤية (Vision)</span>
+                </div>
+                <p class="vision-box-text">
+                  ترسيخ المفاهيم الرصينة لعلم الحاسوب المبنية على الأسس العلمية والرياضيات، ومواكبة التطور المتسارع في تكنولوجيا المعلومات وبرمجيات الحاسوب لتخريج كوادر قادرة على المنافسة محلياً ودولياً.
+                </p>
+              </div>
+
+              <!-- الأهداف -->
+              <div>
+                <div class="objectives-header">
+                  <i data-lucide="target" class="icon-sm icon-accent"></i>
+                  <span>الأهداف الأكاديمية والمهنية</span>
+                </div>
+                <div class="objectives-list">
+                  <div class="objective-item">
+                    <span class="objective-number font-mono">1</span>
+                    <p>إكساب الطلبة المعارف النظرية والعملية لتطوير وبناء المشاريع البرمجية بمختلف أحجامها بكفاءة عالية وضمن الوقت المحدد.</p>
+                  </div>
+                  <div class="objective-item">
+                    <span class="objective-number font-mono">2</span>
+                    <p>تزويد الطلبة بالقدرة على تقييم الحلول البديلة للمشكلات التقنية وتوظيف تكنولوجيا المعلومات لحلها بطرق مبتكرة.</p>
+                  </div>
+                  <div class="objective-item">
+                    <span class="objective-number font-mono">3</span>
+                    <p>تنمية مهارات العمل الجماعي ضمن فرق من خلال مشاريع التخرج والمختبرات التطبيقية المتنوعة.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- رئيس القسم -->
+            <div class="dept-head-box">
+              <img src="https://api-ris.uomosul.edu.iq/storage/v1/object/public/profile-images/3905eb2d-9f4e-44b2-93a2-3a3920fab3fd/1771324579907.jpg" width="60px" height="auto" alt="Error" style="border-radius: 15px;">
+              <div>
+                <span class="dept-head-role">رئيس القسم</span>
+                <p class="dept-head-name">أ.م.د. باسم محمد محمود</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقات المعلومات الأكاديمية الأربعة -->
+          <div class="about-features-grid">
+            
+            <div class="glass-panel feature-box reveal-on-scroll">
+              <div>
+                <div class="icon-box icon-box-lg icon-box-violet">
+                  <i data-lucide="calendar-check" class="icon-lg"></i>
+                </div>
+                <h4 class="feature-box-title">التأسيس والتاريخ</h4>
+                <p class="feature-box-desc">
+                  تأسس عام 1983 ضمن كلية العلوم كأحد أول أقسام الحاسوب في الجامعات العراقية، ثم انضم عام 1999 للكلية المستحدثة.
+                </p>
+              </div>
+              <span class="feature-box-tag font-mono">Est. 1983 — Mosul Univ</span>
+            </div>
+
+            <div class="glass-panel feature-box reveal-on-scroll">
+              <div>
+                <div class="icon-box icon-box-lg icon-box-sand">
+                  <i data-lucide="award" class="icon-lg"></i>
+                </div>
+                <h4 class="feature-box-title">الشهادات الممنوحة</h4>
+                <p class="feature-box-desc">
+                  يمنح شهادة البكالوريوس (4 سنوات)، بالإضافة إلى برامج الماجستير والدكتوراه لدعم وتطوير البحث العلمي.
+                </p>
+              </div>
+              <span class="feature-box-tag font-mono text-sand">B.Sc. / M.Sc. / Ph.D.</span>
+            </div>
+
+            <div class="glass-panel feature-box reveal-on-scroll">
+              <div>
+                <div class="icon-box icon-box-lg icon-box-violet">
+                  <i data-lucide="users" class="icon-lg"></i>
+                </div>
+                <h4 class="feature-box-title">القبول والدراسة</h4>
+                <p class="feature-box-desc">
+                  يستقبل خريجي الإعدادية بالفرع العلمي عبر القبول المركزي، وتتوفر فيه الدراسة الصباحية والمسائية.
+                </p>
+              </div>
+              <span class="feature-box-tag font-mono">Morning & Evening</span>
+            </div>
+
+            <div class="glass-panel feature-box reveal-on-scroll">
+              <div>
+                <div class="icon-box icon-box-lg icon-box-sand">
+                  <i data-lucide="flask-conical" class="icon-lg"></i>
+                </div>
+                <h4 class="feature-box-title">البحث العلمي</h4>
+                <p class="feature-box-desc">
+                  نشر البحوث العلمية في مجلة الرافدين المحكمة وإقامة المؤتمرات وورش العمل التكنولوجية الدورية.
+                </p>
+              </div>
+              <span class="feature-box-tag font-mono text-sand">Al-Rafidain CS Journal</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- لافتة عمادة الكلية -->
+        <div class="glass-panel deanery-banner reveal-on-scroll">
+          <div class="deanery-wrapper">
+            <img src="https://uomosul.edu.iq/computerscience/wp-content/uploads/sites/13/2026/02/cropped-%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA.png" width="70px" height="auto">
+            <div class="deanery-text">
+              <h3 class="deanery-title">كلية علوم الحاسوب والرياضيات — جامعة الموصل</h3>
+              <p class="deanery-desc">
+                تأسست الكلية في <strong class="text-sand">28 تموز 1999</strong>، وتضم حالياً <strong class="text-accent">9 أقسام علمية</strong> متخصصة، وتشرف على عمادتها <strong class="deanery-dean-name">أ.د. ضحى بشير عبد الله البزاز</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. الخطة الدراسية (Curriculum Section)
+         ==================================================================== -->
+    <section id="curriculum" class="section-wrapper section-glass-divider">
+      <div class="site-container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">المنهج الأكاديمي المعتمد</span>
+          <h2 class="section-title">الخطة الدراسية — أربع سنوات</h2>
+          <p class="section-subtitle">
+            المراحل الدراسية الأربع لنيل شهادة البكالوريوس في علوم الحاسوب مع تفاصيل المواد الأساسية.
+          </p>
+        </div>
+
+        <div class="curriculum-stack">
+          
+          <!-- المرحلة 1 -->
+          <div class="glass-panel year-card reveal-on-scroll">
+            <div class="year-card-header">
+              <div class="year-card-info">
+                <span class="year-number-badge font-mono">01</span>
+                <div>
+                  <h3 class="year-card-title">المرحلة الأولى: الأساس البرمجي والمنطقي</h3>
+                  <span class="year-card-subtitle font-mono">First Year — Foundations</span>
+                </div>
+              </div>
+              <span class="badge-sand font-mono">السنة الأولى</span>
+            </div>
+            <p class="year-desc">
+              وضع الأساسيات البرمجية والرياضية والمنطقية، وتمكين الطالب من كتابة البرامج وفهم مكونات وتركيب الحاسوب.
+            </p>
+            <div class="courses-grid">
+              <div class="course-box">
+                <span class="course-title-ar">أساسيات البرمجة</span>
+                <span class="course-title-en font-mono">Programming (C#)</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">التصميم المنطقي</span>
+                <span class="course-title-en font-mono">Logical Design</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">الرياضيات المتقطعة</span>
+                <span class="course-title-en font-mono">Discrete Structures</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">التفاضل والتكامل</span>
+                <span class="course-title-en font-mono">Calculus</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">تركيب وتقنيات الحاسوب</span>
+                <span class="course-title-en font-mono">Computer Org</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">برمجة الويب</span>
+                <span class="course-title-en font-mono">Web Dev (HTML/CSS)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- المرحلة 2 -->
+          <div class="glass-panel year-card reveal-on-scroll">
+            <div class="year-card-header">
+              <div class="year-card-info">
+                <span class="year-number-badge year-number-badge-sand font-mono">02</span>
+                <div>
+                  <h3 class="year-card-title">المرحلة الثانية: هياكل البيانات والبرمجة المتقدمة</h3>
+                  <span class="year-card-subtitle font-mono">Second Year — Core Theory</span>
+                </div>
+              </div>
+              <span class="badge-sand font-mono">السنة الثانية</span>
+            </div>
+            <p class="year-desc">
+              التعمق في بنى البيانات وكفاءة الخوارزميات، البرمجة الكيانية (OOP)، قواعد البيانات، ونظرية الاحتساب.
+            </p>
+            <div class="courses-grid">
+              <div class="course-box">
+                <span class="course-title-ar">هياكل البيانات</span>
+                <span class="course-title-en font-mono">Data Structures</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">البرمجة الكيانية (OOP)</span>
+                <span class="course-title-en font-mono">C# / Java</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">قواعد البيانات</span>
+                <span class="course-title-en font-mono">Database Systems</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">المعالجات الميكروية</span>
+                <span class="course-title-en font-mono">Microprocessors</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">التحليل العددي</span>
+                <span class="course-title-en font-mono">Numerical Analysis</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">النظرية الاحتسابية</span>
+                <span class="course-title-en font-mono">Automata Theory</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- المرحلة 3 -->
+          <div class="glass-panel year-card reveal-on-scroll">
+            <div class="year-card-header">
+              <div class="year-card-info">
+                <span class="year-number-badge font-mono">03</span>
+                <div>
+                  <h3 class="year-card-title">المرحلة الثالثة: الذكاء الاصطناعي وهندسة البرمجيات</h3>
+                  <span class="year-card-subtitle font-mono">Third Year — AI & Software</span>
+                </div>
+              </div>
+              <span class="badge-sand font-mono">السنة الثالثة</span>
+            </div>
+            <p class="year-desc">
+              الانتقال نحو النظم الذكية: الذكاء الاصطناعي، هندسة البرمجيات، المترجمات، ونظم التشغيل المتقدمة.
+            </p>
+            <div class="courses-grid">
+              <div class="course-box">
+                <span class="course-title-ar">الذكاء الاصطناعي</span>
+                <span class="course-title-en font-mono">Artificial Intelligence</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">هندسة البرمجيات</span>
+                <span class="course-title-en font-mono">Software Engineering</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">مترجمات اللغات</span>
+                <span class="course-title-en font-mono">Compiler Design</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">معمارية الحاسوب</span>
+                <span class="course-title-en font-mono">Computer Architecture</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">أنظمة التشغيل</span>
+                <span class="course-title-en font-mono">Operating Systems</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">الجبر والاحتمالات</span>
+                <span class="course-title-en font-mono">Linear Algebra</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- المرحلة 4 -->
+          <div class="glass-panel year-card reveal-on-scroll">
+            <div class="year-card-header">
+              <div class="year-card-info">
+                <span class="year-number-badge year-number-badge-sand font-mono">04</span>
+                <div>
+                  <h3 class="year-card-title">المرحلة الرابعة: التخصص ومشروع التخرج</h3>
+                  <span class="year-card-subtitle font-mono">Fourth Year — Capstone</span>
+                </div>
+              </div>
+              <span class="badge-sand font-mono">السنة المنتهية</span>
+            </div>
+            <p class="year-desc">
+              التخصص الدقيق مع مواد اختيارية حديثة، وإنجاز ومناقشة مشروع التخرج التطبيقي بإشراف أساتذة القسم.
+            </p>
+            <div class="courses-grid">
+              <div class="course-box">
+                <span class="course-title-ar">شبكات الحاسوب</span>
+                <span class="course-title-en font-mono">Computer Networks</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">أمنية الحاسوب والتشفير</span>
+                <span class="course-title-en font-mono">Cybersecurity</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">مشروع التخرج</span>
+                <span class="course-title-en font-mono">Capstone Project</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">معالجة الصور الرقمية</span>
+                <span class="course-title-en font-mono">Image Processing</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">التنقيب عن البيانات</span>
+                <span class="course-title-en font-mono">Data Mining</span>
+              </div>
+              <div class="course-box">
+                <span class="course-title-ar">الحوسبة السحابية</span>
+                <span class="course-title-en font-mono">Cloud Computing</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. المختبرات والبحث العلمي (Labs Section)
+         ==================================================================== -->
+    <section id="labs" class="section-wrapper section-bordered">
+      <div class="site-container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">البنية التحتية العلمية</span>
+          <h2 class="section-title">المختبرات والبحث العلمي</h2>
+          <p class="section-subtitle">
+            منظومة متكاملة من المختبرات الحاسوبية والبحثية لدعم التعليم العملي والابتكار الأكاديمي.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          
+          <div class="glass-panel lab-card reveal-on-scroll">
+            <div class="icon-box icon-box-lg icon-box-violet">
+              <i data-lucide="monitor" class="icon-lg"></i>
+            </div>
+            <h4 class="lab-card-title">مختبرات البرمجة</h4>
+            <p class="lab-card-desc">
+              مختبرات مجهزة بأحدث الحواسيب والبرمجيات لتنفيذ التطبيقات العملية في(C# و Java و Python.)
+            </p>
+          </div>
+
+          <div class="glass-panel lab-card reveal-on-scroll">
+            <div class="icon-box icon-box-lg icon-box-sand">
+              <i data-lucide="brain-circuit" class="icon-lg"></i>
+            </div>
+            <h4 class="lab-card-title">مختبر الذكاء الاصطناعي</h4>
+            <p class="lab-card-desc">
+              تطبيقات عملية في التعلم الآلي، الشبكات العصبية، معالجة اللغات الطبيعية، والرؤية الحاسوبية.
+            </p>
+          </div>
+
+          <div class="glass-panel lab-card reveal-on-scroll">
+            <div class="icon-box icon-box-lg icon-box-violet">
+              <i data-lucide="network" class="icon-lg"></i>
+            </div>
+            <h4 class="lab-card-title">مختبر الشبكات والأمن</h4>
+            <p class="lab-card-desc">
+              تجارب عملية على بروتوكولات الشبكات، إعداد الخوادم، وتطبيقات أمن المعلومات والتشفير.
+            </p>
+          </div>
+
+          <div class="glass-panel lab-card reveal-on-scroll">
+            <div class="icon-box icon-box-lg icon-box-sand">
+              <i data-lucide="hard-drive" class="icon-lg"></i>
+            </div>
+            <h4 class="lab-card-title">مختبر الأنظمة والعتاد</h4>
+            <p class="lab-card-desc">
+              تجارب في التصميم المنطقي، المعالجات الميكروية، لغة التجميع، وأنظمة تشغيل Linux.
+            </p>
+          </div>
+
+          <div class="glass-panel lab-card reveal-on-scroll">
+            <div class="icon-box icon-box-lg icon-box-violet">
+              <i data-lucide="book-open-check" class="icon-lg"></i>
+            </div>
+            <h4 class="lab-card-title">مجلة الرافدين العلمية</h4>
+            <p class="lab-card-desc">
+              مجلة علمية محكمة تنشر البحوث الأكاديمية الرصينة لأساتذة وطلبة الكلية والباحثين.
+            </p>
+          </div>
+
+          <div class="glass-panel lab-card reveal-on-scroll">
+            <div class="icon-box icon-box-lg icon-box-sand">
+              <i data-lucide="presentation" class="icon-lg"></i>
+            </div>
+            <h4 class="lab-card-title">المؤتمرات والندوات</h4>
+            <p class="lab-card-desc">
+              إقامة مؤتمرات علمية دولية وورش عمل دورية متخصصة في الذكاء الاصطناعي والحوسبة المتقدمة.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. مختبر هياكل البيانات التفاعلي المباشر (Algorithm Lab)
+         ==================================================================== -->
+    <section id="lab" class="section-wrapper section-glass-divider">
+      <div class="site-container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">المختبر التفاعلي المباشر — مادة هياكل البيانات</span>
+          <h2 class="section-title">البحث الخطي مقابل البحث الثنائي</h2>
+          <p class="section-subtitle">
+            شاهد الفرق العملي بين تعقيد <span class="text-accent font-mono text-bold">O(n)</span> وتعقيد <span class="text-sand font-mono text-bold">O(log n)</span> على مصفوفة حقيقية.
+          </p>
+          <br>
+          <p>البحث الخطي <span style="background-color: transparent;color: #00A89C;">(Linear Search)</span> والبحث الثنائي <span style="background-color: transparent; color: white;">(Binary Search)</span> هما طريقتان للبحث عن قيمة معينة داخل مصفوفة أو قائمة</p>
+        </div>
+        <div class="main-one">
+        
+        </div>
+        <div class="glass-panel algo-panel reveal-on-scroll">
+          
+          <!-- أزرار التحكم -->
+          <div class="algo-controls">
+            <div class="algo-target-group">
+              <label for="algo-target-select" class="algo-target-label">الرقم المستهدف:</label>
+              <select id="algo-target-select" class="algo-select"></select>
+            </div>
+            
+            <div class="algo-btn-group">
+              <button id="btn-run-linear" class="btn-glass">
+                <i data-lucide="play" class="icon-xs icon-accent"></i>
+                <span>بحث خطي O(n)</span>
+              </button>
+              
+              <button id="btn-run-binary" class="btn-primary">
+                <i data-lucide="zap" class="icon-xs"></i>
+                <span>بحث ثنائي O(log n)</span>
+              </button>
+              
+              <button id="btn-reset-algo" class="btn-glass" title="إعادة تعيين">
+                <i data-lucide="rotate-ccw" class="icon-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- المؤشرات الرقمية -->
+          <div class="algo-metrics-grid">
+            <div class="algo-metric-box">
+              <span class="algo-metric-label">التعقيد الزمني</span>
+              <span id="algo-complexity" class="algo-complexity-tag font-mono">O(?)</span>
+            </div>
+            <div class="algo-metric-box">
+              <span class="algo-metric-label">عدد المقارنات</span>
+              <span id="algo-steps-count" class="algo-metric-val font-mono">0</span>
+            </div>
+            <div class="algo-metric-box">
+              <span class="algo-metric-label">الحالة</span>
+              <span class="algo-status-tag font-mono">
+                <span class="status-dot-violet"></span>
+                مستعد للمعالجة
+              </span>
+            </div>
+          </div>
+
+          <!-- أشرطة المصفوفة المرئية -->
+          <div class="algo-visual-stage">
+            <div id="algo-bars-container" class="algo-bars-flex"></div>
+          </div>
+
+          <!-- رسالة التوضيح -->
+          <div class="algo-info-msg">
+            <i data-lucide="info" class="icon-md icon-accent"></i>
+            <p id="algo-status-message">
+              اختر الرقم المستهدف ثم اضغط على زر البحث الخطي أو الثنائي لتشاهد كيف تقلص الخوارزميات الذكية عدد المقارنات جذرياً — كما تتعلمون في مادة هياكل البيانات!
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. أقسام الكلية التسعة (College Departments)
+         ==================================================================== -->
+    <section id="college" class="section-wrapper">
+      <div class="site-container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">كلية علوم الحاسوب والرياضيات</span>
+          <h2 class="section-title">الأقسام العلمية التسعة في الكلية</h2>
+          <p class="section-subtitle">
+            تضم الكلية 9 أقسام متخصصة تغطي مجالات الحوسبة والرياضيات والإحصاء، يشرف عليها نخبة من الأساتذة.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          
+          <!-- قسم علوم الحاسوب (القسم الأساسي) -->
+          <div class="glass-panel college-dept-card active-dept reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-violet">
+                  <i data-lucide="binary" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title" style="color: black;">قسم علوم الحاسوب</h4>
+                  <span class="dept-card-en font-mono">Computer Science</span>
+                </div>
+              </div>
+              <p class="dept-card-head" style="color: black;">رئيس القسم: أ.م.د. باسم محمد محمود</p>
+            </div>
+            <div>
+              <span class="badge-tag1">القسم الحالي</span>
+            </div>
+          </div>
+
+          <!-- الأقسام الثمانية الأخرى -->
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="code-2" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم البرمجيات</h4>
+                  <span class="dept-card-en-subtle font-mono">Software Eng</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.م.د. جمال صلاح الدين سيد مجيد</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="shield-alert" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم الأمن السيبراني</h4>
+                  <span class="dept-card-en-subtle font-mono">Cybersecurity</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.م.د. عدي هاشم سعيد الوتار</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="cpu" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم الذكاء الاصطناعي</h4>
+                  <span class="dept-card-en-subtle font-mono">Artificial Intelligence</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.م.د. محمد جاجان يونس</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="globe" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم الشبكات</h4>
+                  <span class="dept-card-en-subtle font-mono">Networks</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.م.د. اياد حسين عبد القادر العزي</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="sigma" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم الرياضيات</h4>
+                  <span class="dept-card-en-subtle font-mono">Mathematics</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.د. عبدالغفور جاسم سالم العبيدي</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="bar-chart-3" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم الإحصاء والمعلوماتية</h4>
+                  <span class="dept-card-en-subtle font-mono">Statistics</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.م.د. مزاحم محمد الهاشمي</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="brain" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم بحوث العمليات والتقنيات الذكائية</h4>
+                  <span class="dept-card-en-subtle font-mono">OR & AI Tech</span>
+                </div>
+              </div>
+              <p class="dept-card-head">رئيس القسم: أ.م.د. نعم عبد المنعم عبد المجيد</p>
+            </div>
+          </div>
+
+          <div class="glass-panel college-dept-card reveal-on-scroll">
+            <div>
+              <div class="dept-card-header">
+                <div class="icon-box icon-box-md icon-box-sand">
+                  <i data-lucide="tv" class="icon-md"></i>
+                </div>
+                <div>
+                  <h4 class="dept-card-title">قسم تكنولوجيا الإعلام الرقمي</h4>
+                  <span class="dept-card-en-subtle font-mono">Digital Media</span>
+                </div>
+              </div>
+              <p class="dept-card-head">تكنولوجيا الإعلام والوسائط الرقمية الحديثة</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         موقعنا (Location Section) — خريطة Mapbox تفاعلية
+         ==================================================================== -->
+    <section id="location" class="section-wrapper section-glass-divider">
+      <div class="site-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">الوصول والاتجاهات</span>
+          <h2 class="section-title">
+            موقعنا <br>
+            <span class="text-accent">كيف تصل إلى القسم؟</span>
+          </h2>
+          <p class="section-subtitle">
+            اختر البوابة التي ستدخل منها إلى الحرم الجامعي، وسترى المسار إلى قسم علوم الحاسوب على خريطة الأقمار الصناعية.
+          </p>
+        </div>
+
+        <div class="glass-panel location-panel reveal-on-scroll">
+
+          <!-- أزرار البوابات (تُولَّد برمجياً من مصفوفة gatesData) -->
+          <div id="gate-tabs" class="gate-tabs" role="tablist" aria-label="بوابات الحرم الجامعي"></div>
+
+          <div class="location-body">
+            <div class="location-map-wrap">
+              <div id="campus-map" class="campus-map" aria-label="خريطة الأقمار الصناعية لموقع القسم"></div>
+            </div>
+
+            <aside class="location-info">
+              <div id="gate-instructions" class="gate-instructions" aria-live="polite"></div>
+              <div class="map-legend">
+                <span class="map-legend-item"><span class="legend-dot legend-dot-dept"></span>قسم علوم الحاسوب</span>
+                <span class="map-legend-item"><span class="legend-dot legend-dot-gate"></span>البوابة المختارة</span>
+              </div>
+            </aside>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. الأسئلة الشائعة (FAQ Section)
+         ==================================================================== -->
+    <section id="faq" class="section-wrapper section-bordered section-glass-divider">
+      <div class="site-container-sm">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">إجابات شافية</span>
+          <h2 class="section-title">الأسئلة الأكثر شيوعاً</h2>
+          <p class="section-subtitle">
+            أبرز الاستفسارات حول القبول، الدراسة، والفرص المهنية لخريجي قسم علوم الحاسوب.
+          </p>
+        </div>
+
+        <div class="faq-container">
+          
+          <div class="glass-panel faq-item reveal-on-scroll">
+            <button class="faq-trigger">
+              <span>ما هي شروط القبول في قسم علوم الحاسوب؟</span>
+              <i data-lucide="chevron-down" class="faq-chevron icon-md"></i>
+            </button>
+            <div class="faq-content">
+              يتم القبول عبر نظام <strong>القبول المركزي</strong> لوزارة التعليم العالي والبحث العلمي العراقية. يستقبل القسم خريجي <strong>الدراسة الإعدادية بالفرع العلمي</strong> (التطبيقي والأحيائي). يعتمد الحد الأدنى للقبول على المعدل العام الذي تحدده الوزارة سنوياً، وتتوفر في القسم <strong>الدراسة الصباحية والمسائية</strong>.
+            </div>
+          </div>
+
+          <div class="glass-panel faq-item reveal-on-scroll">
+            <button class="faq-trigger">
+              <span>كم مدة الدراسة وما الشهادة الممنوحة؟</span>
+              <i data-lucide="chevron-down" class="faq-chevron icon-md"></i>
+            </button>
+            <div class="faq-content">
+              مدة الدراسة <strong>4 سنوات</strong> للحصول على شهادة <strong>بكالوريوس علوم الحاسوب (B.Sc. in Computer Science)</strong>. كما يوفر القسم برامج <strong>الدراسات العليا</strong>: الماجستير (سنتان بعد البكالوريوس) والدكتوراه (3 سنوات بعد الماجستير) في تخصصات متعددة من علوم الحاسوب لدعم البحث العلمي وتخريج الكوادر الأكاديمية.
+            </div>
+          </div>
+
+          <div class="glass-panel faq-item reveal-on-scroll">
+            <button class="faq-trigger">
+              <span>ما هي لغات البرمجة التي يتعلمها الطالب؟</span>
+              <i data-lucide="chevron-down" class="faq-chevron icon-md"></i>
+            </button>
+            <div class="faq-content">
+              يبدأ الطالب بتعلم <strong>لغة(C#</strong> في المرحلة الأولى كلغة أساسية لفهم البرمجة والخوارزميات. ثم ينتقل في المراحل اللاحقة إلى <strong>C#</strong> أو <strong>Java</strong> للبرمجة الكيانية (OOP)، و<strong>Python</strong> لتطبيقات الذكاء الاصطناعي، بالإضافة إلى <strong>HTML/CSS/JavaScript</strong> لبرمجة الويب، و<strong>SQL</strong> لقواعد البيانات، و<strong>Assembly</strong> للمعالجات الميكروية.
+            </div>
+          </div>
+
+          <div class="glass-panel faq-item reveal-on-scroll">
+            <button class="faq-trigger">
+              <span>ما هي مجالات العمل المتاحة بعد التخرج؟</span>
+              <i data-lucide="chevron-down" class="faq-chevron icon-md"></i>
+            </button>
+            <div class="faq-content">
+              يتأهل خريج قسم علوم الحاسوب للعمل في مجالات واسعة ومتنوعة تشمل: <strong>مهندس/مطور برمجيات</strong>، <strong>محلل بيانات</strong>، <strong>مسؤول قواعد بيانات</strong>، <strong>مهندس شبكات</strong>، <strong>متخصص أمن سيبراني</strong>، <strong>مطور تطبيقات ويب وموبايل</strong>، <strong>باحث في الذكاء الاصطناعي</strong>، بالإضافة إلى <strong>التدريس الأكاديمي</strong> والعمل في القطاعات الحكومية والخاصة والمنظمات الدولية.
+            </div>
+          </div>
+
+          <div class="glass-panel faq-item reveal-on-scroll">
+            <button class="faq-trigger">
+              <span>ما الفرق بين قسم علوم الحاسوب وقسم البرمجيات في نفس الكلية؟</span>
+              <i data-lucide="chevron-down" class="faq-chevron icon-md"></i>
+            </button>
+            <div class="faq-content">
+              <strong>قسم علوم الحاسوب</strong> يركز على الجوانب النظرية والرياضية العميقة للحوسبة: الخوارزميات، نظرية الاحتساب، معمارية الحاسوب، الذكاء الاصطناعي، وأنظمة التشغيل. بينما <strong>قسم البرمجيات (هندسة البرمجيات)</strong> يركز أكثر على الجوانب التطبيقية والهندسية: إدارة المشاريع البرمجية، دورة حياة تطوير البرمجيات، اختبار الجودة، وتطبيقات الأعمال. كلا التخصصين متكاملان ويفتحان آفاقاً وظيفية ممتازة.
+            </div>
+          </div>
+
+          <div class="glass-panel faq-item reveal-on-scroll">
+            <button class="faq-trigger">
+              <span>هل يوفر القسم فرصاً للدراسات العليا والبحث العلمي؟</span>
+              <i data-lucide="chevron-down" class="faq-chevron icon-md"></i>
+            </button>
+            <div class="faq-content">
+              نعم، يوفر القسم برامج <strong>الماجستير والدكتوراه</strong> في تخصصات متنوعة. كما يدعم حركة البحث العلمي عبر <strong>مجلة الرافدين لعلوم الحاسوب والرياضيات</strong> (مجلة محكمة)، ويقيم مؤتمرات وورش عمل دورية بالتعاون مع جامعات ومؤسسات بحثية عراقية ودولية. يُشجع الطلبة على المشاركة في المسابقات البرمجية والمشاريع البحثية التطبيقية.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       9. التذييل (Footer)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-grid">
+        
+        <!-- معلومات القسم -->
+        <div class="footer-info-col">
+          <div class="footer-brand">
+            <div class="site-logo-icon">
+              <i data-lucide="graduation-cap" class="icon-md icon-white"></i>
+            </div>
+            <div>
+              <span class="footer-brand-title">قسم علوم الحاسوب</span>
+              <span class="footer-brand-sub">كلية علوم الحاسوب والرياضيات — جامعة الموصل</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            من أعرق أقسام علوم الحاسوب في الجامعات العراقية. تأسس عام 1983 ويسعى لإعداد كوادر أكاديمية ومهنية متميزة في مجالات البرمجة، الذكاء الاصطناعي، والأنظمة الحاسوبية.
+          </p>
+          <div>
+            <span class="footer-badge font-mono">
+              <span class="status-dot-violet"></span>
+              University of Mosul — Est. 1983
+            </span>
+          </div>
+        </div>
+
+        <!-- روابط داخل الموقع -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">روابط سريعة</h4>
+          <ul class="footer-links-list">
+            <li><a href="#about" class="footer-link">عن القسم</a></li>
+            <li><a href="#curriculum" class="footer-link">الخطة الدراسية</a></li>
+            <li><a href="#labs" class="footer-link">المختبرات والبحث العلمي</a></li>
+            <li><a href="#lab" class="footer-link">المختبر التفاعلي</a></li>
+            <li><a href="#college" class="footer-link">أقسام الكلية</a></li>
+            <li><a href="#location" class="footer-link">موقعنا</a></li>
+            <li><a href="#faq" class="footer-link">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <!-- روابط خارجية رسمية -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">روابط خارجية</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://uomosul.edu.iq" target="_blank" rel="noopener" class="footer-link">جامعة الموصل <i data-lucide="external-link" class="icon-xs"></i></a></li>
+            <li><a href="https://uomosul.edu.iq" target="_blank" rel="noopener" class="footer-link">كلية علوم الحاسوب والرياضيات <i data-lucide="external-link" class="icon-xs"></i></a></li>
+            <li><a href="https://uomosul.edu.iq" target="_blank" rel="noopener" class="footer-link">منصة التعليم الإلكتروني <i data-lucide="external-link" class="icon-xs"></i></a></li>
+            <li><a href="https://uomosul.edu.iq" target="_blank" rel="noopener" class="footer-link">مجلة الرافدين العلمية <i data-lucide="external-link" class="icon-xs"></i></a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- حقوق النشر والتصميم -->
+      <div class="footer-bottom">
+        <p>© 2026 قسم علوم الحاسوب — كلية علوم الحاسوب والرياضيات — جامعة الموصل. جميع الحقوق محفوظة.</p>
+        <p class="footer-love">
+          <span>صُمم بإتقان لخدمة الطلبة والأكاديميين</span>
+          <i data-lucide="heart" class="icon-sm footer-heart-icon"></i>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       10. Taha & Abdulrahman AI — المساعد الذكي لقسم علوم الحاسوب
+       ==================================================================== -->
+  <!-- زر إطلاق المساعد العائم -->
+  <button id="ai-agent-launcher" class="ai-agent-launcher" aria-label="تحدث مع Taha & Abdulrahman AI">
+    <img src="ai-launcher.svg" class="ai-launcher-img" alt="" width="56" height="56">
+    <div class="ai-launcher-text">
+      <span class="ai-launcher-title">
+        <span style="color: #1B2D52;">Taha & Abdulrahman AI</span>
+        <i data-lucide="sparkles" class="icon-xs ai-sparkle-icon"></i>
+      </span>
+      <span class="ai-launcher-status">
+        <span class="ai-status-dot"></span>
+        <span style="color: #00A89C;">مساعد القسم الذكي</span>
+      </span>
+    </div>
+  </button>
+
+  <!-- نافذة محادثة المساعد الذكي -->
+  <div id="ai-agent-window" class="ai-agent-window" role="dialog" aria-modal="true" aria-labelledby="ai-header-name">
+    <!-- رأس المحادثة -->
+    <div class="ai-chat-header">
+      <div class="ai-header-brand">
+        <div class="ai-header-avatar">
+          <img src="ai-avatar.svg" alt="" width="48" height="48">
+        </div>
+        <div class="ai-header-titles">
+          <span id="ai-header-name" class="ai-header-name">
+            <span>Taha & Abdulrahman AI</span>
+            <span id="ai-active-model-pill" class="ai-model-pill">GPT-OSS 120B</span>
+          </span>
+          <span class="ai-header-sub">المساعد الأكاديمي والتقني المباشر</span>
+        </div>
+      </div>
+      <div class="ai-header-actions">
+        <button id="ai-settings-btn" class="ai-header-btn" title="إعدادات الذكاء الاصطناعي" hidden style="display:none;">
+          <i data-lucide="settings" class="icon-sm"></i>
+        </button>
+        <button id="ai-clear-btn" class="ai-header-btn" title="مسح المحادثة">
+          <i data-lucide="trash-2" class="icon-sm"></i>
+        </button>
+        <button id="ai-expand-btn" class="ai-header-btn" title="تكبير / تصغير النافذة">
+          <i data-lucide="maximize-2" class="icon-sm"></i>
+        </button>
+        <button id="ai-close-btn" class="ai-header-btn" title="إغلاق">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- رقاقات الاقتراحات السريعة -->
+    <div id="ai-chips-container" class="ai-chips-wrapper">
+      <button class="ai-chip" data-query="ما هي الخطة الدراسية والمقررات للمراحل الأربع؟">
+        <i data-lucide="book-open" class="icon-xs"></i>
+        <span>الخطة الدراسية</span>
+      </button>
+      <button class="ai-chip" data-query="اشرح لي الفرق بين البحث الخطي والبحث الثنائي مع الكود">
+        <i data-lucide="binary" class="icon-xs"></i>
+        <span>البحث الثنائي vs الخطي</span>
+      </button>
+      <button class="ai-chip" data-query="ما هي مجالات العمل والوظائف المتاحة لخريج علوم الحاسوب؟">
+        <i data-lucide="briefcase" class="icon-xs"></i>
+        <span>سوق العمل والوظائف</span>
+      </button>
+      <button class="ai-chip" data-query="حدثني عن تاريخ قسم علوم الحاسوب ومختبراته وعمادته">
+        <i data-lucide="graduation-cap" class="icon-xs"></i>
+        <span>عن القسم ومختبراته</span>
+      </button>
+    </div>
+
+    <!-- جسم المحادثة والرسائل -->
+    <div id="ai-chat-body" class="ai-chat-body">
+      <!-- يتم توليد الرسائل ديناميكياً بواسطة ai-agent.js -->
+    </div>
+
+    <!-- منطقة الإدخال -->
+    <div class="ai-input-area">
+      <div class="ai-input-box-wrapper">
+        <textarea id="ai-user-input" class="ai-textarea" rows="1" placeholder="اسأل خوارزم عن أي شيء في البرمجة، الخوارزميات، أو مواد القسم..." aria-label="رسالتك للمساعد الذكي"></textarea>
+        <button id="ai-send-btn" class="ai-send-btn" title="إرسال">
+          <i data-lucide="send" class="icon-sm"></i>
+        </button>
+      </div>
+      <div class="ai-input-footer">
+        <span>Shift + Enter لسطر جديد</span>
+      </div>
+    </div>
+
+    <!-- نافذة الإعدادات المنبثقة -->
+    <div id="ai-settings-modal" class="ai-settings-modal" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+      <div class="ai-settings-header">
+        <h3 id="ai-settings-title" class="ai-settings-title">
+          <i data-lucide="cpu" class="icon-md icon-accent"></i>
+          <span>إعدادات محرك الذكاء الاصطناعي</span>
+        </h3>
+        <button id="ai-settings-close-btn" class="ai-header-btn" title="إغلاق">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+
+      <div class="ai-settings-body">
+        <div class="ai-setting-group">
+          <label class="ai-setting-label" for="ai-provider-select">
+            <span>مزود خدمة الذكاء الاصطناعي (AI Provider)</span>
+          </label>
+          <select id="ai-provider-select" class="ai-setting-select">
+            <option value="gemini">Google Gemini API (موصى به — مجاني وسريع)</option>
+            <option value="groq">Groq Cloud (خارق السرعة 500+ توكن/ثانية)</option>
+            <option value="custom">مزود مخصص (OpenAI Compatible API)</option>
+            <option value="local">محرك المعرفة الأكاديمي المدمج (Offline Local Engine)</option>
+          </select>
+          <span class="ai-setting-desc">اختر المحرك السحابي للوصول لقدرات استدلال لا نهائية في كافة مجالات المعرفة.</span>
+        </div>
+
+        <div class="ai-setting-group">
+          <label class="ai-setting-label" for="ai-apikey-input">
+            <span>مفتاح الـ API (API Key)</span>
+          </label>
+          <div class="ai-key-input-wrapper">
+            <input type="password" id="ai-apikey-input" class="ai-setting-input" placeholder="ألصق مفتاحك هنا" style="padding-left: 2.2rem; direction: ltr; font-family: var(--font-mono);">
+            <button type="button" id="ai-toggle-key-visibility" class="ai-key-toggle-btn" title="إظهار/إخفاء">
+              <i data-lucide="eye" class="icon-xs"></i>
+            </button>
+          </div>
+          <span class="ai-setting-desc">المفتاح يُحفظ في متصفحك محلياً فقط ولا يغادر جهازك إطلاقاً. احصل على مفتاح Gemini مجاناً من Google AI Studio.</span>
+        </div>
+
+        <div class="ai-setting-group">
+          <label class="ai-setting-label" for="ai-model-select">
+            <span>الموديل الفعال (Active Model)</span>
+          </label>
+          <select id="ai-model-select" class="ai-setting-select"></select>
+        </div>
+
+        <div class="ai-setting-group">
+          <label class="ai-setting-label" for="ai-temp-input">
+            <span>درجة الإبداع (Temperature): <strong id="ai-temp-value" class="text-accent font-mono">0.7</strong></span>
+          </label>
+          <input type="range" id="ai-temp-input" min="0" max="1" step="0.1" value="0.7" style="accent-color: var(--accent-violet); cursor: pointer;">
+          <span class="ai-setting-desc">0 = إجابات محددة ومنطقية جداً، 1 = إبداع وتوسع أكبر.</span>
+        </div>
+      </div>
+
+      <div class="ai-settings-footer">
+        <button id="ai-settings-save-btn" class="ai-btn-save">حفظ الإعدادات</button>
+        <button id="ai-settings-cancel-btn" class="ai-btn-cancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- زر العودة لأعلى الصفحة -->
+  <button id="back-to-top" class="btn-back-to-top" title="العودة لأعلى الصفحة" aria-label="العودة لأعلى">
+    <i data-lucide="arrow-up" class="icon-md"></i>
+  </button>
+
+  <!-- Mapbox GL JS (JS) -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
+
+  <!-- كود الجافاسكريبت الرئيسي -->
+  <script src="app.js"></script>
+  <!-- محرك المساعد الذكي Taha & Abdulrahman AI -->
+  <script src="ai-config.js"></script>
+  <script src="ai-agent.js"></script>
+
+  <!-- مكتبات الحركة الاحترافية (Lenis Smooth Scroll + GSAP 3 & ScrollTrigger) -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>
