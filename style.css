@@ -2089,3 +2089,107 @@ html.cine-lock { overflow: hidden; }
 .cine-status { font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); text-align: center; padding: 0 1rem; }
 .cine-photo-err { position: absolute; z-index: 2; top: 50%; left: 0; right: 0; text-align: center; padding: 0 1rem; font-weight: 700; color: #ffb4a8; }
 .cine-photo-err[hidden] { display: none; }
+
+/* ==========================================================================
+   21. ضبط العرض الدسكتوب المرتب على الهواتف والأجهزة اللمسية
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+
+.site-logo {
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.site-logo-img-wrap {
+  flex-shrink: 0;
+}
+
+.site-logo-img-wrap img {
+  width: 50px;
+  height: auto;
+}
+
+.site-logo-text {
+  min-width: 0;
+}
+
+.site-logo-sub {
+  white-space: nowrap;
+}
+
+.nav-actions {
+  flex-shrink: 0;
+}
+
+.btn-nav-cta {
+  display: none !important;
+}
+
+.nav-link {
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .nav-container {
+    gap: 1rem;
+  }
+
+  .nav-menu-desktop {
+    gap: 1.15rem;
+    padding: 0.45rem 1.05rem;
+  }
+
+  .nav-link {
+    font-size: 0.84rem;
+  }
+
+  .mobile-drawer,
+  .mobile-drawer-backdrop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1240px) {
+  .nav-menu-desktop {
+    gap: 1.75rem;
+    padding: 0.4rem 1.25rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+  }
+}
+
+/* تحسينات التصفح باللمس عندما يفتح الموقع بعرض الدسكتوب (1080px) على الهاتف */
+@media (pointer: coarse) {
+  body::before {
+    background-attachment: scroll;
+    transform: none;
+  }
+
+  /* منع تمدد القسم الترحيبي لارتفاع 100vh الضخم عند تصغير عرض الدسكتوب على الجوال */
+  .hero-section {
+    min-height: auto;
+    padding-top: 8.25rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .btn-back-to-top {
+    width: 3.6rem;
+    height: 3.6rem;
+    bottom: 2rem;
+    left: 2rem;
+  }
+
+  .cine-bar {
+    height: auto;
+    min-height: 60px;
+    padding: 0.7rem 1.25rem;
+  }
+
+  .cine-photo-card {
+    bottom: 5.5rem;
+  }
+}

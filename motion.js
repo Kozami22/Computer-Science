@@ -117,8 +117,15 @@
           e.preventDefault();
           // Close mobile drawer if open
           const drawer = document.getElementById('mobile-menu-drawer');
+          const toggleBtn = document.getElementById('mobile-menu-btn');
+          const backdrop = document.getElementById('mobile-drawer-backdrop');
           if (drawer && drawer.classList.contains('is-open')) {
             drawer.classList.remove('is-open');
+            if (toggleBtn) {
+              toggleBtn.classList.remove('is-active');
+              toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (backdrop) backdrop.classList.remove('is-open');
           }
 
           lenis.scrollTo(target, {
@@ -329,30 +336,32 @@
       });
     });
 
-    // Hero Scroll Parallax (Spatial depth as user scrolls down)
-    gsap.to('.hero-content', {
-      yPercent: -14,
-      opacity: 0.25,
-      scale: 0.96,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.hero-section',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.8
-      }
-    });
+    // Hero Scroll Parallax (Spatial depth on desktop; keep crisp legibility on mobile)
+    if (!isTouchOrCoarse && window.innerWidth >= 768) {
+      gsap.to('.hero-content', {
+        yPercent: -14,
+        opacity: 0.25,
+        scale: 0.96,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8
+        }
+      });
 
-    gsap.to('#hero-canvas', {
-      yPercent: 18,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.hero-section',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.8
-      }
-    });
+      gsap.to('#hero-canvas', {
+        yPercent: 18,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8
+        }
+      });
+    }
   }
 
   /* ==========================================================================
@@ -443,11 +452,11 @@
 
     // 3. Staggered Grid Waves
     const staggeredGrids = [
-      { container: '.about-features-grid', items: '.feature-box', stagger: 0.1 },
-      { container: '#curriculum .card-grid-2', items: '.year-card', stagger: 0.12 },
-      { container: '#labs .card-grid-3', items: '.lab-card', stagger: 0.09 },
-      { container: '#college .card-grid-3', items: '.college-dept-card', stagger: 0.07 },
-      { container: '#faq .faq-list', items: '.faq-item', stagger: 0.08 }
+      { container: '.about-features-grid', items: '.feature-box', stagger: 0.08 },
+      { container: '#curriculum .curriculum-stack', items: '.year-card', stagger: 0.1 },
+      { container: '#labs .card-grid-3', items: '.lab-card', stagger: 0.08 },
+      { container: '#college .card-grid-3', items: '.college-dept-card', stagger: 0.06 },
+      { container: '#faq .faq-container', items: '.faq-item', stagger: 0.07 }
     ];
 
     staggeredGrids.forEach(({ container, items, stagger }) => {
@@ -459,35 +468,16 @@
       cards.forEach(c => c.classList.add('revealed'));
 
       gsap.from(cards, {
-        y: 44,
-        scale: 0.96,
+        y: 32,
+        scale: 0.97,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.7,
         stagger: stagger,
         ease: 'expo.out',
-        clearProps: 'transform',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: parent,
-          start: 'top 82%',
-          once: true
-        }
-      });
-    });
-
-    // 4. Inside Curriculum Year Cards: Subtle course-item cascade
-    gsap.utils.toArray('.year-card').forEach((card) => {
-      const courses = card.querySelectorAll('.course-item');
-      if (!courses.length) return;
-      gsap.from(courses, {
-        x: 16,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.035,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 78%',
+          start: 'top 90%',
           once: true
         }
       });

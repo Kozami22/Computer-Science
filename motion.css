@@ -338,6 +338,18 @@ html:not(.motion-ready) .reveal-on-scroll {
   .hero-ticker-item {
     font-size: 0.8rem;
   }
+
+  .motion-orb {
+    filter: blur(60px);
+    opacity: 0.1;
+  }
+}
+
+@media (pointer: coarse) {
+  .motion-orb {
+    filter: blur(65px);
+    opacity: 0.11;
+  }
 }
 
 /* 11. Reduced Motion Accessibility */

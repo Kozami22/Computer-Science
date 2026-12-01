@@ -277,6 +277,7 @@
   display: flex;
   gap: 0.75rem;
   max-width: 90%;
+  min-width: 0;
   animation: ai-msg-appear 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -327,6 +328,8 @@
   color: var(--text-primary);
   position: relative;
   word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ai-bubble-user {
@@ -827,9 +830,9 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .ai-agent-launcher {
-    bottom: 1.25rem;
-    right: 1.25rem;
-    padding: 0.65rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    right: 1rem;
+    padding: 0.35rem;
     border-radius: var(--radius-full);
   }
 
@@ -843,8 +846,10 @@
     left: 0;
     width: 100vw;
     height: 92vh;
+    height: 92dvh;
     max-width: 100vw;
     max-height: 92vh;
+    max-height: 92dvh;
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     border-bottom: none;
   }
@@ -852,6 +857,66 @@
   .ai-agent-window.is-expanded {
     width: 100vw;
     height: 92vh;
+    height: 92dvh;
+  }
+
+  #ai-expand-btn {
+    display: none;
+  }
+
+  .ai-chat-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .ai-header-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .ai-header-name {
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+  }
+
+  .ai-header-sub {
+    font-size: 0.7rem;
+  }
+
+  .ai-header-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .ai-chips-wrapper {
+    padding: 0.5rem 0.9rem 0.25rem;
+  }
+
+  .ai-chat-body {
+    padding: 0.9rem;
+    gap: 0.9rem;
+  }
+
+  .ai-message,
+  .ai-message-assistant {
+    max-width: 96%;
+    gap: 0.5rem;
+  }
+
+  .ai-bubble {
+    padding: 0.75rem 0.95rem;
+    font-size: 0.88rem;
+  }
+
+  .ai-input-area {
+    padding: 0.75rem 0.9rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ai-textarea {
+    font-size: 1rem; /* يمنع التكبير التلقائي في متصفح الآيفون عند التركيز */
+  }
+
+  .ai-input-footer {
+    display: none;
   }
 }
 
@@ -913,5 +978,75 @@
 
 @media (max-width: 640px) {
   .ai-agent-launcher { padding: 0.35rem; }
-  .ai-agent-launcher .ai-launcher-img { width: 3.6rem; height: 3.6rem; }
+  .ai-agent-launcher .ai-launcher-img { width: 3.15rem; height: 3.15rem; }
+}
+
+/* تحسين حجم ووضوح المساعد الذكي عند الفتح بعرض الدسكتوب (1080px) على الهواتف */
+@media (pointer: coarse) {
+  .ai-agent-launcher {
+    transform: scale(1.15);
+    transform-origin: bottom right;
+  }
+
+  .ai-agent-window {
+    width: 90vw;
+    max-width: 90vw;
+    height: 72vh;
+    height: 72dvh;
+    max-height: 75vh;
+    max-height: 75dvh;
+    right: 5vw;
+    left: 5vw;
+    bottom: 2rem;
+  }
+
+  .ai-agent-window.is-expanded {
+    width: 94vw;
+    height: 82vh;
+    height: 82dvh;
+    max-height: 82vh;
+    max-height: 82dvh;
+    right: 3vw;
+    left: 3vw;
+  }
+
+  .ai-header-name {
+    font-size: 1.2rem;
+  }
+
+  .ai-model-pill {
+    font-size: 0.8rem;
+  }
+
+  .ai-header-sub {
+    font-size: 0.92rem;
+  }
+
+  .ai-header-btn {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .ai-bubble {
+    font-size: 1.18rem;
+    line-height: 1.75;
+  }
+
+  .ai-chip {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .ai-textarea {
+    font-size: 1.22rem;
+  }
+
+  .ai-send-btn {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+
+  .ai-input-footer {
+    display: none;
+  }
 }

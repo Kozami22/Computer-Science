@@ -49,7 +49,13 @@ function initHeroCanvas() {
   });
 
   let nodes = [];
-  const nodeCount = Math.min(Math.floor((width * height) / 14000), 85);
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  function getNodeCount() {
+    const lightMode = isTouchDevice || width < 640;
+    const divisor = lightMode ? 26000 : 14000;
+    const cap = lightMode ? 45 : 85;
+    return Math.min(Math.floor((width * height) / divisor), cap);
+  }
 
   class Node {
     constructor() {
@@ -121,7 +127,8 @@ function initHeroCanvas() {
 
   function createNodes() {
     nodes = [];
-    for (let i = 0; i < nodeCount; i++) {
+    const count = getNodeCount();
+    for (let i = 0; i < count; i++) {
       nodes.push(new Node());
     }
   }
@@ -404,7 +411,7 @@ function initAlgorithmVisualizer() {
   btnReset.addEventListener('click', () => {
     stepsDisplay.textContent = '0';
     complexityDisplay.textContent = 'O(?)';
-    complexityDisplay.className = 'algo-complexity-tag';
+    complexityDisplay.className = 'algo-complexity-tag font-mono';
     statusDisplay.textContent = 'اختر خوارزمية واضغط على الزر لمشاهدة الفرق في سرعة الأداء وعدد المقارنات.';
     renderBars();
   });
@@ -447,22 +454,38 @@ function initFAQAccordion() {
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu-drawer');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link, .mobile-drawer-btn');
 
   if (!toggleBtn || !menu) return;
 
+  function setMenuState(open) {
+    menu.classList.toggle('is-open', open);
+    toggleBtn.classList.toggle('is-active', open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    if (backdrop) backdrop.classList.toggle('is-open', open);
+  }
+
   function toggleMenu() {
-    menu.classList.toggle('is-open');
+    setMenuState(!menu.classList.contains('is-open'));
   }
 
   function closeMenu() {
-    menu.classList.remove('is-open');
+    setMenuState(false);
   }
 
   toggleBtn.addEventListener('click', toggleMenu);
+  if (backdrop) backdrop.addEventListener('click', closeMenu);
 
   mobileLinks.forEach(link => {
     link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      closeMenu();
+    }
   });
 }
 
